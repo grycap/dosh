@@ -1,6 +1,6 @@
 # DoSH - Docker SHell
 
-DoSH (which stands for Docker SHell) is a development to create Docker containers when users log in the Linux system and run a shell into them, instead of symply creating the shell. 
+DoSH (which stands for Docker SHell) is a development to create Docker containers when users log in the Linux system and run a shell into them, instead of simply creating the shell. 
 
 When a user logs-in a Linux server, the system creates a new process (e.g. /bin/bash) for that user [\[1\]](https://www.linuxnix.com/how-login-process-work-in-linux/). DoSH helps you to spawn a customized Docker container of your choice, and to provide a shell to the user _inside the container_ (instead of the main host).
 
@@ -69,7 +69,7 @@ If you are a _sysadmin_ you will probably know what DoSH does, and this is your 
 
 #### Dependencies
 
-DoSH is built on bash scripting and so there are few dependencies from standard packages appart from [Docker](https://www.docker.com/).
+DoSH is built on bash scripting and so there are few dependencies from standard packages apart from [Docker](https://www.docker.com/).
 
 **Ubuntu**
 
@@ -299,13 +299,13 @@ In other term, you can check the capabilities of that process
 
 ![Verifying the capabilities in the container](img/capabilities-zero.png)
 
-We have to check the effective capabilities (CapEff) but also the upper bound of the capabilities (CapBnd) which determines which capabilities could the process acquire (e.g. using `sudo` o `suid` applications). We can see that boths capabilities are zero, and that means that the process cannot get any capability.
+We have to check the effective capabilities (CapEff) but also the upper bound of the capabilities (CapBnd) which determines which capabilities could the process acquire (e.g. using `sudo` o `suid` applications). We can see that both capabilities are zero, and that means that the process cannot get any capability.
 
 Take into account that using  `--capdrop=all` will make that commands such as ping do not work even having access to the network. This is because it is an application that needs specific capabilities (in the case of ping, it needs `cap_net_raw`, and this is why it has `suid` permissions):
 
 ![Ping cannot work using `--capdrop=all`](img/capabilities-capdrop.png)
 
-Dropping capabilities when spawning the containe makes that the commands inside the DoSH container is even more secure than the regular one. You can check it by simply repeating the same procedure but not using the containers:
+Dropping capabilities when spawning the container makes that the commands inside the DoSH container is even more secure than the regular one. You can check it by simply repeating the same procedure but not using the containers:
 
 ```console
 $ sleep 10000
